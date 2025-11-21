@@ -1,0 +1,79 @@
+{
+  "name": "tab-extension",
+  "displayName": "Tab Extension",
+  "description": "Post-FIM raw instruct tab autocomplete – the first of its kind",
+  "version": "0.0.1",
+  "publisher": "miki",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/tab-extension.git"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "autocomplete",
+    "tab",
+    "ai",
+    "llm",
+    "cerebras"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tab-extension.hello",
+        "title": "Tab Extension: Say Hello"
+      }
+    ],
+    "configuration": {
+      "title": "Tab Extension",
+      "properties": {
+        "tabExtension.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Cerebras or any OpenAI-compatible API key",
+          "order": 1
+        },
+        "tabExtension.model": {
+          "type": "string",
+          "default": "llama3.1-70b",
+          "description": "Model name (e.g. llama3.1-70b, llama3.1-405b)",
+          "order": 2
+        },
+        "tabExtension.baseUrl": {
+          "type": "string",
+          "default": "https://api.cerebras.ai/v1",
+          "description": "Base URL (change only if using a proxy or different provider)",
+          "order": 3
+        },
+        "tabExtension.cerebrasApiKey": {
+          "type": "string",
+          "description": "Cerebras API key used for autocomplete.",
+          "scope": "application"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "bun build ./src/extension.ts --outdir ./out --target=node --format=cjs --external=vscode --sourcemap=linked",
+    "watch": "bun build ./src/extension.ts --outdir ./out --target=node --format=cjs --external=vscode --sourcemap=inline --watch",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/vscode": "^1.93.0",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "@cerebras/cerebras_cloud_sdk": "^1.59.0"
+  }
+}
