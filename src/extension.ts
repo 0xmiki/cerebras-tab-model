@@ -281,7 +281,7 @@ Instruction: Generate the code to fill [CURSOR]. If the user was typing a word, 
             console.error("Cerebras API Error:", err);
             resolve([]);
           }
-        }, 33);
+        }, 333);
       });
     },
   };
